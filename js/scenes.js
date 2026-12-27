@@ -12,12 +12,13 @@
   addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
 
   // ---- background: one continuous data centre. Scrolling walks you down its aisle ----
-  const cv = $('#aisle'), veil = $('#veil');
+  const cv = $('#aisle'), veil = $('#veil'), hudZone = $('#hud-zone'), hudM = $('#hud-m'), hudFill = $('#hud-fill');
   if (cv) {
     const ctx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, cam = 0, signs = [];
     const t0 = performance.now();
     const D = 150;                       // length of the walk, in rack-widths
+    const AHEAD = 2.4;                   // how far ahead of you a section's sign hangs
     const END = D + 11;                  // the lit doorway at the far end
     const SEG = 1.0, RACKS = 22, FOCAL = 1.15, HALF_W = 1.7, TOP = -1.25, BOT = 1.0;
     const rand = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -35,7 +36,7 @@
 
     // hang a sign in the aisle just ahead of the spot where each section reaches the top of the screen
     const layout = () => {
-      const m = docMax(), toZ = (y) => clamp(y / m) * D + 3.2, top = (el) => el.getBoundingClientRect().top + scrollY;
+      const m = docMax(), toZ = (y) => clamp(y / m) * D + AHEAD, top = (el) => el.getBoundingClientRect().top + scrollY;
       const list = [];
       const stack = $('#stack');
       if (stack) {
@@ -164,10 +165,19 @@
         ctx.fillText(sg.label, cx, cy + h / 2 + 1);
       }
 
+      // HUD: which zone of the data centre you are in, and how far you have walked
+      if (hudZone) {
+        let zone = 'ENTRANCE';
+        for (const sg of signs) if (cam >= sg.z - AHEAD - 0.9) zone = sg.label; else break;
+        if (hudZone.textContent !== zone) hudZone.textContent = zone;
+        hudM.textContent = (cam * 0.6).toFixed(1) + ' m';
+        hudFill.style.setProperty('width', (clamp(cam / END) * 100).toFixed(1) + '%');
+      }
+
       // let the page content breathe: clear aisle at the top, a soft veil behind text, lighter again at the doorway
       if (veil) {
-        let v = reduce ? 0.62 : 0.10 + 0.72 * clamp(scrollY / (innerHeight * 0.75));
-        if (!reduce) v += (0.5 - v) * clamp((p - 0.9) / 0.1);
+        let v = reduce ? 0.5 : 0.10 + 0.32 * clamp(scrollY / (innerHeight * 0.75));
+        if (!reduce) v += (0.3 - v) * clamp((p - 0.9) / 0.1);
         veil.style.opacity = v.toFixed(3);
       }
     };
@@ -245,5 +255,12 @@
         requestAnimationFrame(tick);
       }, { threshold: 0.6 }).observe(el);
     });
+  }
+
+  // ---- panels glide in as you reach them (added by JS, so no-JS visitors see everything) ----
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = $$('.profile, .case, .job, .pillar, .skill-card, .edu li, .certs a, .bento li, #contact form, .archive');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('transition-delay', ((i % 4) * 70) + 'ms'); io.observe(el); });
   }
 })();
