@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kadambi Kashyap · Analytics Engineer</title>
   <meta name="description" content="Analytics engineer in Bengaluru with 2.5 years at BrightCHAMPS. I own sales-incentive analytics end to end, build ETL and automated reporting, and ship internal tools with AI agents.">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#070b14">
   <link rel="canonical" href="https://kadambikashyap.netlify.app/">
   <meta property="og:title" content="Kadambi Kashyap · Analytics Engineer">
   <meta property="og:description" content="Metrics, pipelines and internal tools for sales teams, built with AI agents and verified by hand.">
@@ -16,6 +16,7 @@
   <link rel="icon" href="img/logo.png">
   <link rel="stylesheet" href="css/styles.css">
   <script>
+    document.documentElement.classList.add('js');
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <script type="application/ld+json">
@@ -29,6 +30,7 @@
     <a class="brand" href="#top" aria-label="Kadambi Kashyap, home">KK</a>
     <nav aria-label="Primary">
       <ul id="nav-links">
+        <li><a href="#stack">How data moves</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#ai">AI</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -42,55 +44,100 @@
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- HERO: flight down a server-rack aisle -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <canvas id="aisle" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="fcard fc1" aria-hidden="true"><code><b>SELECT</b> owner, SUM(amount)<br><b>FROM</b> payments <b>GROUP BY</b> 1;</code></div>
+      <div class="fcard fc2" aria-hidden="true"><span class="dot ok"></span> QA gate <b>passed</b><small>every check, before publish</small></div>
+      <div class="fcard fc3" aria-hidden="true"><small>Pipeline</small><div class="mini-flow"><i></i><i></i><i></i></div><small>ingest &rarr; calculate &rarr; publish</small></div>
+      <div class="fcard fc4" aria-hidden="true"><small>To be paid · sample</small><b>$1,820</b><small>₹1,51,060</small></div>
+      <div class="fcard fc5" aria-hidden="true"><small>Conversion, October</small><b>15%</b><small>vs ~7–8% baseline</small></div>
       <div class="hero-copy">
-        <p class="eyebrow">Analytics Engineer · Bengaluru, India</p>
-        <h1 id="hero-title">Kadambi Kashyap</h1>
-        <p class="lead">I build the metrics, pipelines and internal tools a sales organisation runs on, and I use AI agents to ship them faster without giving up verification.</p>
-        <p class="stack">SQL · Python · AWS Glue &amp; Lambda · Metabase · QuickSight · Supabase · Cloudflare</p>
+        <p class="eyebrow">Analytics Engineer · Data Engineering · Bengaluru</p>
+        <h1 id="hero-title">I turn raw payments into numbers people trust.</h1>
+        <p class="lead">I'm <strong>Kadambi Kashyap</strong>. For 2.5 years at BrightCHAMPS I've built the pipelines, reports and internal tools a sales organisation runs on, using AI agents to ship faster and verifying every number by hand.</p>
         <div class="cta">
-          <a class="btn primary" href="#work">See selected work</a>
-          <a class="btn" href="assets/Kadambi_Kashyap_Resume.pdf" download>Download résumé</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/kadambikashyap/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn primary" href="#stack">See how the data moves</a>
+          <a class="btn glass" href="assets/Kadambi_Kashyap_Resume.pdf" download>Download résumé</a>
+          <a class="btn glass" href="https://www.linkedin.com/in/kadambikashyap/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
+        <p class="stack-line">SQL · Python · AWS Glue &amp; Lambda · Redshift · Metabase · QuickSight · Supabase · Cloudflare</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 420 320" role="img" focusable="false">
-          <rect class="a-card" x="10" y="10" width="400" height="300" rx="18"/>
-          <rect class="a-bar" x="34" y="34" width="90" height="10" rx="5"/>
-          <rect class="a-dim" x="34" y="54" width="150" height="8" rx="4"/>
-          <rect class="a-chip" x="290" y="30" width="96" height="26" rx="13"/>
-          <rect class="a-tile" x="34" y="88" width="110" height="62" rx="12"/>
-          <rect class="a-tile" x="155" y="88" width="110" height="62" rx="12"/>
-          <rect class="a-tile" x="276" y="88" width="110" height="62" rx="12"/>
-          <rect class="a-bar" x="48" y="104" width="40" height="8" rx="4"/>
-          <rect class="a-hi" x="48" y="122" width="62" height="14" rx="5"/>
-          <rect class="a-bar" x="169" y="104" width="40" height="8" rx="4"/>
-          <rect class="a-hi2" x="169" y="122" width="48" height="14" rx="5"/>
-          <rect class="a-bar" x="290" y="104" width="40" height="8" rx="4"/>
-          <rect class="a-hi" x="290" y="122" width="70" height="14" rx="5"/>
-          <g>
-            <rect class="a-col" x="40" y="236" width="22" height="46" rx="5"/>
-            <rect class="a-col" x="72" y="216" width="22" height="66" rx="5"/>
-            <rect class="a-col" x="104" y="226" width="22" height="56" rx="5"/>
-            <rect class="a-col2" x="136" y="196" width="22" height="86" rx="5"/>
-            <rect class="a-col" x="168" y="210" width="22" height="72" rx="5"/>
-            <rect class="a-col2" x="200" y="178" width="22" height="104" rx="5"/>
-          </g>
-          <polyline class="a-line" points="244,262 286,238 320,246 354,210 386,190" fill="none"/>
-          <circle class="a-dot" cx="386" cy="190" r="6"/>
-          <line class="a-axis" x1="34" y1="284" x2="392" y2="284"/>
-        </svg>
+      <a class="scroll-cue" href="#statement" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- STATEMENT: words fill in as you scroll -->
+    <section id="statement" class="statement" aria-label="In one paragraph">
+      <p class="reveal-words" id="reveal">Companies don't struggle to collect data. They struggle to trust it. I sit in the middle: I pull it from the source, shape it with SQL and Python, check it until it ties to the cent, and put it in front of the people who act on it. AI does the heavy lifting. I make sure it's right.</p>
+    </section>
+
+    <!-- STACK: pinned server rack, one stage lights up per scroll step -->
+    <section id="stack" class="stack" aria-labelledby="stack-h">
+      <div class="stack-sticky">
+        <div class="stack-head">
+          <p class="eyebrow">How the data moves</p>
+          <h2 id="stack-h">From source system to the number on someone's screen</h2>
+        </div>
+        <div class="stack-grid">
+          <div class="rack" id="rack" role="img" aria-label="A server rack with five units: source, pipeline, model, QA gate and serve">
+            <div class="unit u1" data-step="0"><i class="led"></i><b>SRC</b><span>CRM · HR master · policy</span></div>
+            <div class="unit vent"></div>
+            <div class="unit u2" data-step="1"><i class="led"></i><b>ETL</b><span>AWS Glue + Lambda cron</span></div>
+            <div class="unit vent"></div>
+            <div class="unit u3" data-step="2"><i class="led"></i><b>MODEL</b><span>SQL · Python engine</span></div>
+            <div class="unit vent"></div>
+            <div class="unit u4" data-step="3"><i class="led"></i><b>QA</b><span>~26 checks + AI audit</span></div>
+            <div class="unit vent"></div>
+            <div class="unit u5" data-step="4"><i class="led"></i><b>SERVE</b><span>Portal · dashboards · Slack</span></div>
+            <span class="rack-feet" aria-hidden="true"></span>
+          </div>
+          <div class="chapters" id="chapters">
+            <article class="chapter" data-step="0">
+              <p class="step-no">01 · Source</p>
+              <h3>Start where the numbers are born</h3>
+              <p>Every month: CRM payments, the HR employee master, manager and AD reporting lines, referral and refund reports, and the policy Finance publishes. I extract it all with SQL and treat inconsistent ownership data as the main risk.</p>
+              <ul class="chips"><li>SQL</li><li>CRM extracts</li><li>Employee master</li></ul>
+            </article>
+            <article class="chapter" data-step="1">
+              <p class="step-no">02 · Pipeline</p>
+              <h3>Move it on a schedule, not by hand</h3>
+              <p>ETL runs in AWS Glue and AWS Lambda on a cron, feeding automated D-1 reports in SQL and Python, posted to Slack and Zoho Cliq by vertical and region, and the Metabase and QuickSight dashboards behind them.</p>
+              <ul class="chips"><li>AWS Glue</li><li>AWS Lambda</li><li>Metabase</li><li>QuickSight</li></ul>
+            </article>
+            <article class="chapter" data-step="2">
+              <p class="step-no">03 · Model</p>
+              <h3>Policy as data, live formulas all the way down</h3>
+              <p>Raw payments feed SM, then TL and ATL, then AD, then the payout sheet, as one chain of live formulas with the policy in named ranges. A Python engine mirrors it for the portal. Fix one mapping and everything below recalculates.</p>
+              <ul class="chips"><li>Google Sheets</li><li>Python</li><li>Named ranges</li></ul>
+            </article>
+            <article class="chapter" data-step="3">
+              <p class="step-no">04 · Verify</p>
+              <h3>Nothing ships unverified</h3>
+              <p>Regression against last month, invariant checks, two independent totals that must tie out exactly, hand spot-checks, then about 26 automated QA checks and a multi-agent audit. A publish gate refuses to go live without a pass.</p>
+              <ul class="chips"><li>Reconciliation</li><li>QA suite</li><li>AI audit</li></ul>
+            </article>
+            <article class="chapter" data-step="4">
+              <p class="step-no">05 · Serve</p>
+              <h3>Put the answer in the right hands</h3>
+              <p>Each employee signs in to a portal I built, on Supabase with row-level security and Cloudflare Workers, and sees their own incentive and the reason behind it. Leads see their team. Reports land where teams already work.</p>
+              <ul class="chips"><li>Supabase</li><li>Row-level security</li><li>Cloudflare Workers</li></ul>
+            </article>
+          </div>
+        </div>
+        <ol class="stack-dots" id="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
       </div>
     </section>
 
-    <ul class="stats" aria-label="Highlights">
-      <li><strong>2.5 yrs</strong><span>Analytics Engineer at BrightCHAMPS, since July 2024</span></li>
-      <li><strong>4 tiers</strong><span>of sales incentive (SM, TL, ATL, AD) calculated and published every month</span></li>
-      <li><strong>~26</strong><span>automated QA checks plus an AI audit before any portal publish</span></li>
-      <li><strong>15%</strong><span>October conversion vs a ~7–8% baseline; I contributed to the initiatives</span></li>
-    </ul>
+    <!-- NUMBERS -->
+    <section id="numbers" class="numbers" aria-label="Highlights">
+      <ul class="bento">
+        <li class="b-big"><strong data-count="2.5" data-dec="1">2.5</strong><em>years</em><span>Analytics Engineer at BrightCHAMPS, since July 2024</span></li>
+        <li><strong data-count="4">4</strong><em>tiers</em><span>of sales incentive (SM, TL, ATL, AD) calculated and published every month</span></li>
+        <li><strong data-count="26" data-prefix="~">~26</strong><em>checks</em><span>automated QA checks plus an AI audit before any portal publish</span></li>
+        <li class="b-accent"><strong data-count="15" data-suffix="%">15%</strong><em>conversion</em><span>October, vs a ~7–8% baseline; I contributed to the initiatives</span></li>
+      </ul>
+    </section>
 
     <!-- PROFILE -->
     <section id="about" aria-labelledby="about-h">
@@ -442,8 +489,9 @@
   </main>
 
   <footer>
-    <p>© <span id="year">2026</span> Kadambi Kashyap</p>
+    <p class="foot-name">Kadambi Kashyap</p><p>© <span id="year">2026</span> Kadambi Kashyap · Analytics Engineer · Bengaluru</p>
   </footer>
   <script src="js/app.js" defer></script>
+  <script src="js/scenes.js" defer></script>
 </body>
 </html>
