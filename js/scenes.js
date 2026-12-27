@@ -38,7 +38,7 @@
     const layout = () => {
       const m = docMax(), toZ = (y) => clamp(y / m) * D + AHEAD, top = (el) => el.getBoundingClientRect().top + scrollY;
       const list = [];
-      [['#architecture', 'ARCHITECTURE'], ['#work', 'SELECTED WORK'], ['#ai', 'WORKING WITH AI'], ['#experience', 'EXPERIENCE'], ['#skills', 'SKILLS'], ['#education', 'EDUCATION'], ['#contact', 'CONTACT']]
+      [['#architecture', 'ARCHITECTURE'], ['#pnl', 'P&L'], ['#work', 'SELECTED WORK'], ['#ai', 'WORKING WITH AI'], ['#experience', 'EXPERIENCE'], ['#skills', 'SKILLS'], ['#education', 'EDUCATION'], ['#contact', 'CONTACT']]
         .forEach(([sel, label]) => { const el = $(sel); if (el) list.push({ label, z: toZ(top(el) - 80) }); });
       signs = list.sort((p, q) => p.z - q.z);
     };
@@ -225,7 +225,7 @@
 
   // ---- panels glide in as you reach them (added by JS, so no-JS visitors see everything) ----
   if (!reduce && 'IntersectionObserver' in window) {
-    const targets = $$('.profile, .case, .job, .pillar, .skill-card, .edu li, .certs a, .bento li, #contact form, .archive');
+    const targets = $$('.profile, .case, .job, .pillar, .pnl-card, .pnl-points, .pnl-steps li, .skill-card, .edu li, .certs a, .bento li, #contact form, .archive');
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     targets.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('transition-delay', ((i % 4) * 70) + 'ms'); io.observe(el); });
   }

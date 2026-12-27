@@ -34,6 +34,7 @@
     <nav aria-label="Primary">
       <ul id="nav-links">
         <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#pnl">P&amp;L</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#ai">AI</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -101,7 +102,7 @@
         <button type="button" class="node t-out n-zoho" data-id="zoho" data-flows="crm dash"><b>Zoho dashboards</b><span>Sales activity</span></button>
         <button type="button" class="node t-out n-quicksight" data-id="quicksight" data-flows="dash"><b>Amazon QuickSight</b><span>P&amp;L · day-to-day BAU</span></button>
         <button type="button" class="node t-out n-metabase" data-id="metabase" data-flows="dash"><b>Metabase</b><span>Live trackers</span></button>
-        <button type="button" class="node t-out n-reports" data-id="reports" data-flows="dash"><b>Scheduled reports</b><span>Glue · Lambda → Slack, Cliq</span></button>
+        <button type="button" class="node t-out n-reports" data-id="reports" data-flows="dash"><b>Scheduled reports</b><span>Python ETLs · hourly</span></button>
         <button type="button" class="node t-inc n-sheets" data-id="sheets" data-flows="inc"><b>Incentive workbook</b><span>Google Sheets · policy</span></button>
         <button type="button" class="node t-inc n-portal" data-id="portal" data-flows="inc"><b>Incentive Portal</b><span>Supabase · Cloudflare</span></button>
         <p class="band">Incentives run outside the main database</p>
@@ -145,8 +146,8 @@
           <p class="role"><b>My part</b> I maintain these dashboards.</p>
         </article>
         <article class="detail" data-for="reports">
-          <h3>Scheduled reports <small>AWS Glue · Lambda</small></h3>
-          <p>Scheduled jobs that turn database data into automated daily (D-1) reports, posted to Slack and Zoho Cliq by vertical and region.</p>
+          <h3>Scheduled reports <small>Python ETLs · hourly</small></h3>
+          <p>Six to eight Python ETLs, written from scratch, run every hour on this architecture so the dashboards never go stale. Daily (D-1) reports go to Slack and Zoho Cliq by vertical and region.</p>
           <p class="role"><b>My part</b> I build and maintain these pipelines.</p>
         </article>
         <article class="detail" data-for="sheets">
@@ -159,6 +160,62 @@
           <p>A separate web app, outside the main database, where every salesperson sees their incentive and the reason behind it. Built with AI agents, and every number is verified before it is published.</p>
           <p class="role"><b>My part</b> Designed and built solo, with AI agents.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- P&L AND ETL OWNERSHIP -->
+    <section id="pnl" class="pnl" aria-labelledby="pnl-h">
+      <h2 id="pnl-h">I also own the business P&amp;L</h2>
+      <p class="sub">The P&amp;L that reaches the CEO is built by me end to end: the cost logic, how each cost is split across regions and verticals, and the dashboard it is shown in.</p>
+
+      <div class="pnl-grid">
+        <div class="pnl-card pnl-chart">
+          <div class="pnl-head">
+            <h3>P&amp;L view, from gross margin to CM3</h3>
+            <span class="badge">Illustrative figures</span>
+          </div>
+          <div class="pnl-controls">
+            <div class="arch-tabs" role="group" aria-label="Split the P&amp;L by">
+              <button type="button" class="tab on" data-split="region" aria-pressed="true">By region</button>
+              <button type="button" class="tab" data-split="vertical" aria-pressed="false">By vertical</button>
+            </div>
+            <div class="arch-tabs" id="pnl-items" role="group" aria-label="Choose a segment"></div>
+          </div>
+          <table class="pnl-table" id="pnl-table">
+            <caption class="visually-hidden">Sample P&amp;L as a percentage of revenue</caption>
+            <tbody>
+              <tr><th scope="row">Revenue<small>the starting point</small></th><td><span class="pbar pw100" data-k="0"></span></td><td class="pv">100%</td></tr>
+              <tr><th scope="row">Gross margin<small>after direct costs</small></th><td><span class="pbar pw62" data-k="1"></span></td><td class="pv">62%</td></tr>
+              <tr><th scope="row">CM1<small>first contribution margin</small></th><td><span class="pbar pw48" data-k="2"></span></td><td class="pv">48%</td></tr>
+              <tr><th scope="row">CM2<small>after the next cost layer</small></th><td><span class="pbar pw36" data-k="3"></span></td><td class="pv">36%</td></tr>
+              <tr><th scope="row">CM3<small>after the final cost layer</small></th><td><span class="pbar pw24" data-k="4"></span></td><td class="pv">24%</td></tr>
+            </tbody>
+          </table>
+          <p class="pnl-note">Made-up numbers that show the structure. Real figures are confidential. Each step down is the contribution margin after one more layer of the business's costs.</p>
+        </div>
+
+        <div class="pnl-side">
+          <ul class="pnl-points">
+            <li><b>CEO-level view.</b> Gross margin, CM1, CM2 and CM3 for the business, shown in QuickSight.</li>
+            <li><b>The logic is mine.</b> I defined which costs need to be entered and how each one is allocated.</li>
+            <li><b>Split by region and vertical.</b> Once a cost is entered, it flows to the right region and vertical automatically.</li>
+          </ul>
+          <ol class="pnl-steps" aria-label="How a cost becomes a P&amp;L line">
+            <li><b>Costs entered</b><span>the inputs I specified</span></li>
+            <li><b>Allocation rules</b><span>region and vertical split</span></li>
+            <li><b>P&amp;L layers</b><span>gross margin to CM3</span></li>
+            <li><b>CEO dashboard</b><span>QuickSight</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pnl-card etl">
+        <div class="etl-text">
+          <h3>Python ETLs, built from scratch</h3>
+          <p>6 to 8 pipelines that I wrote in Python myself. They run every hour on the current architecture, so nothing breaks in the flow of data into the dashboards.</p>
+          <ul class="chips"><li>Python</li><li>Hourly schedule</li><li>PostgreSQL</li><li>Feeds QuickSight and Metabase</li></ul>
+        </div>
+        <div class="etl-clock" aria-hidden="true"><span class="etl-label">Every hour, 24 runs a day</span><div class="hours" id="hours"></div></div>
       </div>
     </section>
 
@@ -176,7 +233,7 @@
     <section id="about" aria-labelledby="about-h">
       <h2 id="about-h">Profile</h2>
       <div class="profile">
-        <p>I'm an analytics engineer with 2.5 years at BrightCHAMPS. I own the monthly sales-incentive calculation end to end, run the ETL pipelines and dashboards the sales teams rely on, and built the Incentive Portal that shows each person their number and the reason behind it.</p>
+        <p>I'm an analytics engineer with 2.5 years at BrightCHAMPS. I own the monthly sales-incentive calculation end to end, run the Python ETLs and dashboards the sales teams rely on, own the business P&amp;L the CEO sees, and built the Incentive Portal that shows each person their number and the reason behind it.</p>
         <p>AI agents are central to how I work: they draft and build, and I verify every number before it ships. Earlier, I did a data-analyst internship at Le Wagon and supervised inventory audits in France. I hold a Master's in Industrial Engineering and a B.Tech in Mechanical Engineering.</p>
       </div>
     </section>
@@ -416,7 +473,8 @@
           <ul class="points">
             <li>Own the monthly sales-incentive calculation for four sales tiers, rebuilt and verified with AI agents.</li>
             <li>Built the Incentive Portal solo: Supabase, Cloudflare Workers and Python.</li>
-            <li>Run AWS Glue and Lambda ETL and daily Slack and Cliq reports; maintain Metabase and QuickSight dashboards.</li>
+            <li>Own the business P&amp;L (gross margin to CM3) and the cost logic behind it, built for the CEO view.</li>
+            <li>Built 6 to 8 Python ETLs from scratch, running hourly; maintain the Metabase and QuickSight dashboards and daily Slack and Cliq reports.</li>
             <li>Contributed to initiatives that lifted conversion to 15%, from a ~7–8% baseline.</li>
           </ul>
         </article>
@@ -442,8 +500,8 @@
     <section id="skills" aria-labelledby="skills-h">
       <h2 id="skills-h">Skills</h2>
       <div class="skill-grid">
-        <div class="skill-card"><h3>Core</h3><ul class="chips"><li>SQL</li><li>Python</li><li>Data cleaning</li><li>Exploratory analysis</li></ul></div>
-        <div class="skill-card"><h3>Data engineering</h3><ul class="chips"><li>AWS Glue</li><li>AWS Lambda</li><li>ETL</li><li>Amazon Redshift</li><li>PostgreSQL</li></ul></div>
+        <div class="skill-card"><h3>Core</h3><ul class="chips"><li>SQL</li><li>Python</li><li>Data cleaning</li><li>Exploratory analysis</li><li>P&amp;L and contribution margin</li></ul></div>
+        <div class="skill-card"><h3>Data engineering</h3><ul class="chips"><li>Python ETL</li><li>AWS Glue</li><li>AWS Lambda</li><li>ETL</li><li>Amazon Redshift</li><li>PostgreSQL</li></ul></div>
         <div class="skill-card"><h3>BI &amp; reporting</h3><ul class="chips"><li>Metabase</li><li>Amazon QuickSight</li><li>Power BI</li><li>Google Sheets</li><li>Excel</li><li>Automated reporting</li></ul></div>
         <div class="skill-card"><h3>Apps &amp; platforms</h3><ul class="chips"><li>Supabase</li><li>Row-level security</li><li>Cloudflare Workers</li><li>Google Apps Script</li></ul></div>
         <div class="skill-card"><h3>AI-assisted engineering</h3><ul class="chips"><li>AI agents</li><li>Prompt-driven workflows</li><li>AI-assisted development</li><li>Automated QA</li></ul></div>
@@ -523,5 +581,6 @@
   <script src="js/app.js" defer></script>
   <script src="js/scenes.js" defer></script>
   <script src="js/arch.js" defer></script>
+  <script src="js/pnl.js" defer></script>
 </body>
 </html>
