@@ -1,0 +1,20 @@
+# Secrets: never commit these (Netlify publishes this whole folder)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*
+storage-state*.json
+
+# Scratch output
+out/
+*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
