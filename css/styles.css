@@ -558,3 +558,10 @@ h2 { letter-spacing: -.03em; font-weight: 700; }
 .bento strong { font-weight: 700; letter-spacing: -.04em; }
 
 .hero h1, .reveal-words { text-wrap: balance; }
+
+/* Real server-room photo strip */
+.photo-strip { padding: 8px 24px 40px; }
+.photo-fig { max-width: 1100px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid var(--line, rgba(70,90,120,.2)); box-shadow: 0 18px 50px rgba(40,60,90,.18); background: var(--surface, #fff); }
+.photo-fig img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; }
+.photo-fig figcaption { padding: 12px 18px; font-size: .86rem; color: var(--muted, #5b6678); }
+.photo-fig figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
