@@ -26,10 +26,12 @@
     const PAL = {
       light: { base: ['#f5f7fa', '#dbe3ec'], glow: ['255,238,210,.85', '255,244,226,.40', '214,226,238,.25', '244,241,234,0'], door: ['255,249,235,.98', '255,236,204,.90'],
                near: [168, 183, 207], far: [236, 240, 246], line: '70,110,140', seam: '70,90,120', leds: ['96,160,142', '206,146,84', '112,120,196'], pack: ['112,120,196', '86,150,138'],
-               plate: '255,253,248', ink: '47,93,106', blur: 3 },
+               plate: '255,253,248', ink: '47,93,106', blur: 3,
+               fp: '214,221,233', vent: '70,84,110', bay: '112,126,152', post: '96,110,138', lamp: '255,251,238', cables: ['90,148,190', '206,146,84', '104,150,122', '146,118,188'] },
       dark:  { base: ['#1b2232', '#10141c'], glow: ['232,185,133,.38', '232,185,133,.14', '143,201,194,.07', '18,22,31,0'], door: ['245,214,170,.92', '232,185,133,.70'],
                near: [44, 56, 80], far: [24, 30, 44], line: '143,201,194', seam: '150,165,200', leds: ['143,201,194', '232,185,133', '169,176,238'], pack: ['169,176,238', '143,201,194'],
-               plate: '26,32,44', ink: '143,201,194', blur: 5 }
+               plate: '26,32,44', ink: '143,201,194', blur: 5,
+               fp: '52,63,88', vent: '10,14,24', bay: '84,98,128', post: '70,82,112', lamp: '205,222,255', cables: ['120,170,210', '226,172,112', '124,176,146', '168,142,208'] }
     };
     const docMax = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const progress = () => clamp(scrollY / docMax());
@@ -97,36 +99,113 @@
         ctx.strokeStyle = `rgba(${P.line},.12)`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
 
-      // racks on both walls, far to near
+      // ceiling light strips, a cable tray with coloured cables, and their glow on the floor
+      for (let k = Math.floor(cam / 3) - 1; k < Math.floor((cam + reach) / 3) + 1; k++) {
+        const wz = k * 3 + 1.2, rel = wz - cam;
+        if (rel < 0.6 || rel + 0.8 > reach || wz > END - 1) continue;
+        const fog = clamp(1 - rel / reach);
+        const a = proj(-0.5, TOP + 0.02, rel), b = proj(0.5, TOP + 0.02, rel), c = proj(0.5, TOP + 0.02, rel + 0.8), d = proj(-0.5, TOP + 0.02, rel + 0.8);
+        quad(a, b, c, d, `rgba(${P.lamp},${0.35 + fog * 0.6})`);
+        const fa = proj(-0.5, BOT, rel), fb = proj(0.5, BOT, rel), fc = proj(0.5, BOT, rel + 0.8), fd = proj(-0.5, BOT, rel + 0.8);
+        quad(fa, fb, fc, fd, `rgba(${P.lamp},${0.05 + fog * 0.12})`);
+      }
+      { const zEndTray = Math.min(reach, END - cam - 0.5);
+        if (zEndTray > 1) {
+          const a = proj(-0.3, TOP + 0.07, 0.6), b = proj(0.3, TOP + 0.07, 0.6), c = proj(0.3, TOP + 0.07, zEndTray), d = proj(-0.3, TOP + 0.07, zEndTray);
+          quad(a, b, c, d, `rgba(${P.post},.20)`);
+          P.cables.forEach((col, ci) => {
+            const cxo = -0.2 + ci * 0.133, p0 = proj(cxo, TOP + 0.075, 0.6), p1 = proj(cxo, TOP + 0.075, zEndTray);
+            ctx.strokeStyle = `rgba(${col},.55)`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+          });
+          for (let i = RACKS; i >= 0; i--) {
+            const z = i * SEG + SEG - off; if (z <= 0.6 || z > zEndTray) continue;
+            const l = proj(-0.3, TOP + 0.075, z), r = proj(0.3, TOP + 0.075, z);
+            ctx.strokeStyle = `rgba(${P.post},${0.10 + clamp(1 - z / reach) * 0.25})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(r[0], r[1]); ctx.stroke();
+          }
+        } }
+
+      // racks on both walls, each one filled with individual servers, far to near
+      const F = FOCAL * Math.min(W, H * 1.35), cx0 = W / 2, cy0 = H * 0.46, mxo = mx * 0.35, myo = my * 0.2;
+      const ROWS = 22, UH = (BOT - TOP) / ROWS, small = W < 700;
       for (let i = RACKS; i >= 0; i--) {
         const zN = i * SEG + 0.12 - off + SEG, zF = zN + SEG * 0.86;
         if (zF <= 0.35 || cam + zN > END) continue;
         const zi = Math.max(zN, 0.35), fog = clamp(1 - zi / reach), id = idx0 + i;
+        let lod = zi < 6 ? 2 : zi < 13 ? 1 : 0; if (small) lod = Math.min(lod, 1);
         for (const side of [-1, 1]) {
-          const x = side * HALF_W;
-          const p1 = proj(x, TOP, zi), p2 = proj(x, BOT, zi), p3 = proj(x, BOT, zF), p4 = proj(x, TOP, zF);
-          { const c = mix(fog); quad(p1, p2, p3, p4, `rgba(${c[0]},${c[1]},${c[2]},${0.7 + fog * 0.3})`); }
-          ctx.strokeStyle = `rgba(${P.seam},${0.10 + fog * 0.20})`; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
-          const rows = 14;
-          for (let r = 1; r < rows; r++) {
-            const y = TOP + ((BOT - TOP) * r) / rows, a = proj(x, y, zi), b = proj(x, y, zF);
-            ctx.strokeStyle = `rgba(${P.seam},${0.05 + fog * 0.10})`;
-            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          const x = side * HALF_W, sd = side > 0 ? 7 : 0;
+          const rect = (t0, t1, ya, yb) => {
+            const za = zi + (zF - zi) * t0, zb = zi + (zF - zi) * t1, ka = F / za, kb = F / zb;
+            const xa = cx0 + (x - mxo) * ka, xb = cx0 + (x - mxo) * kb;
+            ctx.moveTo(xa, cy0 + (ya - myo) * ka); ctx.lineTo(xb, cy0 + (ya - myo) * kb);
+            ctx.lineTo(xb, cy0 + (yb - myo) * kb); ctx.lineTo(xa, cy0 + (yb - myo) * ka); ctx.closePath();
+          };
+          // cabinet body, fading to the haze with distance
+          { const c = mix(fog), p1 = proj(x, TOP, zi), p2 = proj(x, BOT, zi), p3 = proj(x, BOT, zF), p4 = proj(x, TOP, zF);
+            quad(p1, p2, p3, p4, `rgba(${c[0]},${c[1]},${c[2]},${0.7 + fog * 0.3})`); }
+          ctx.fillStyle = `rgba(${P.post},${0.25 + fog * 0.5})`; ctx.beginPath(); rect(0, 0.06, TOP, BOT); rect(0.94, 1, TOP, BOT); ctx.fill();
+
+          // lay out the units: 1U and 2U servers, switches and blank panels
+          const plates = []; let r = 0;
+          while (r < ROWS) {
+            const s = rand(id * 53 + sd + r * 13); let h = 1, ty = 0;
+            if (r === 0 || r === ROWS - 1 || s < 0.10) ty = 3; else if (s < 0.24) ty = 2; else if (s < 0.62) ty = 0; else { ty = 1; h = 2; }
+            if (r + h > ROWS) h = 1;
+            plates.push([r, h, ty]); r += h;
           }
-          for (let r = 0; r < rows; r++) {
-            const seed = id * 31 + r * 7 + (side > 0 ? 3 : 0);
-            if (rand(seed) < 0.35) continue;
-            const y = TOP + ((BOT - TOP) * (r + 0.5)) / rows;
-            const zc = zi + (zF - zi) * (0.2 + rand(seed + 1) * 0.6), pp = proj(x - side * 0.01, y, zc);
-            const blink = reduce ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (1.5 + rand(seed + 2) * 4) + seed));
-            const col = rand(seed + 3) < 0.72 ? P.leds[0] : rand(seed + 4) < 0.5 ? P.leds[1] : P.leds[2];
-            const sz = Math.max(1.2, (FOCAL * Math.min(W, H * 1.35) * 0.028) / zc);
-            ctx.fillStyle = `rgba(${col},${(0.30 + fog * 0.70) * blink})`;
-            ctx.shadowColor = `rgba(${col},.55)`; ctx.shadowBlur = fog > 0.4 ? P.blur : 0;
-            ctx.fillRect(pp[0] - sz / 2, pp[1] - sz / 2, sz, sz * 0.6);
-            ctx.shadowBlur = 0;
+          const ya = (p) => TOP + p[0] * UH + 0.008, yb = (p) => TOP + (p[0] + p[1]) * UH - 0.008;
+          ctx.beginPath(); plates.forEach((p) => { if (p[2] !== 3) rect(0.08, 0.92, ya(p), yb(p)); });
+          ctx.fillStyle = `rgba(${P.fp},${0.22 + fog * 0.68})`; ctx.fill();
+          ctx.beginPath(); plates.forEach((p) => { if (p[2] === 3) rect(0.08, 0.92, ya(p), yb(p)); });
+          ctx.fillStyle = `rgba(${P.vent},${0.10 + fog * 0.22})`; ctx.fill();
+
+          if (lod >= 1) {
+            // ventilation grille on every server, a single band when mid-distance and a real mesh up close
+            ctx.beginPath();
+            plates.forEach((p) => {
+              if (p[2] === 3 || p[2] === 2) return;
+              const y0 = ya(p) + 0.012, y1 = yb(p) - 0.012;
+              if (lod === 1) rect(0.5, 0.9, y0, y1);
+              else if (p[2] === 0) { for (let c = 0; c < 10; c++) rect(0.5 + c * 0.04, 0.5 + c * 0.04 + 0.018, y0, y1); }
+            });
+            ctx.fillStyle = `rgba(${P.vent},${0.22 + fog * 0.38})`; ctx.fill();
           }
+          if (lod >= 2) {
+            // 2U servers: a grid of hot-swap drive bays; switches: two rows of network ports
+            ctx.beginPath();
+            plates.forEach((p) => {
+              if (p[2] === 1) { for (let rr = 0; rr < 2; rr++) for (let c = 0; c < 6; c++) rect(0.30 + c * 0.108, 0.30 + c * 0.108 + 0.086, ya(p) + 0.018 + rr * (yb(p) - ya(p)) * 0.5, ya(p) + (rr + 1) * (yb(p) - ya(p)) * 0.5 - 0.012); }
+              if (p[2] === 2) { for (let rr = 0; rr < 2; rr++) for (let c = 0; c < 12; c++) rect(0.22 + c * 0.056, 0.22 + c * 0.056 + 0.036, ya(p) + 0.016 + rr * 0.044, ya(p) + 0.016 + rr * 0.044 + 0.03); }
+            });
+            ctx.fillStyle = `rgba(${P.bay},${0.55 + fog * 0.4})`; ctx.fill();
+            // patch cables hanging from a few switch ports
+            plates.forEach((p, pi) => {
+              if (p[2] !== 2) return;
+              for (let c = 0; c < 4; c++) {
+                const sd2 = id * 29 + pi * 5 + c + sd, tt = 0.24 + Math.floor(rand(sd2) * 12) * 0.056 + 0.018;
+                const za = zi + (zF - zi) * tt, ka = F / za, px = cx0 + (x - mxo) * ka, py = cy0 + (yb(p) - myo) * ka;
+                ctx.strokeStyle = `rgba(${P.cables[(c + pi) % P.cables.length]},${0.5 + fog * 0.4})`; ctx.lineWidth = Math.max(1, ka * 0.012);
+                ctx.beginPath(); ctx.moveTo(px, py); ctx.quadraticCurveTo(px + side * ka * 0.05, py + ka * 0.22, px - side * ka * 0.02, py + ka * 0.34); ctx.stroke();
+              }
+            });
+          }
+          // status lights: green activity, an occasional amber, blinking out of step
+          const g = new Path2D(), am = new Path2D();
+          let gOn = false, aOn = false;
+          plates.forEach((p, pi) => {
+            if (p[2] === 3) return;
+            const seed = id * 31 + pi * 7 + sd, y0 = ya(p) + 0.03, y1 = y0 + 0.022;
+            const on = reduce ? 1 : Math.sin(t * (2 + rand(seed) * 5) + seed) > -0.35;
+            const warn = rand(seed + 2) > 0.93;
+            const target = warn ? am : g;
+            if (on || warn) {
+              const za = zi + (zF - zi) * 0.11, zb = zi + (zF - zi) * 0.145, ka = F / za, kb = F / zb, xa = cx0 + (x - mxo) * ka, xb = cx0 + (x - mxo) * kb;
+              target.moveTo(xa, cy0 + (y0 - myo) * ka); target.lineTo(xb, cy0 + (y0 - myo) * kb); target.lineTo(xb, cy0 + (y1 - myo) * kb); target.lineTo(xa, cy0 + (y1 - myo) * ka); target.closePath();
+              if (warn) aOn = true; else gOn = true;
+            }
+          });
+          if (gOn) { ctx.fillStyle = `rgba(${P.leds[0]},${0.4 + fog * 0.6})`; ctx.shadowColor = `rgba(${P.leds[0]},.6)`; ctx.shadowBlur = lod >= 2 ? P.blur : 0; ctx.fill(g); ctx.shadowBlur = 0; }
+          if (aOn) { ctx.fillStyle = `rgba(${P.leds[1]},${0.45 + fog * 0.55})`; ctx.fill(am); }
         }
       }
 
