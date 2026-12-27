@@ -33,7 +33,7 @@
     <a class="brand" href="#top" aria-label="Kadambi Kashyap, home">KK</a>
     <nav aria-label="Primary">
       <ul id="nav-links">
-        <li><a href="#stack">How data moves</a></li>
+        <li><a href="#architecture">Architecture</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#ai">AI</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -60,7 +60,7 @@
         <h1 id="hero-title">I turn raw payments into numbers people trust.</h1>
         <p class="lead">I'm <strong>Kadambi Kashyap</strong>. For 2.5 years at BrightCHAMPS I've built the pipelines, reports and internal tools a sales organisation runs on, using AI agents to ship faster and verifying every number by hand.</p>
         <div class="cta">
-          <a class="btn primary" href="#stack">See how the data moves</a>
+          <a class="btn primary" href="#architecture">See how the data moves</a>
           <a class="btn glass" href="assets/Kadambi_Kashyap_Resume.pdf" download>Download résumé</a>
           <a class="btn glass" href="https://www.linkedin.com/in/kadambikashyap/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
@@ -74,60 +74,91 @@
       <p class="reveal-words" id="reveal">Companies don't struggle to collect data. They struggle to trust it. I sit in the middle: I pull it from the source, shape it with SQL and Python, check it until it ties to the cent, and put it in front of the people who act on it. AI does the heavy lifting. I make sure it's right.</p>
     </section>
 
-    <!-- STACK: pinned server rack, one stage lights up per scroll step -->
-    <section id="stack" class="stack" aria-labelledby="stack-h">
-      <div class="stack-sticky">
-        <div class="stack-head">
-          <p class="eyebrow">How the data moves</p>
-          <h2 id="stack-h">From source system to the number on someone's screen</h2>
-        </div>
-        <div class="stack-grid">
-          <div class="rack" id="rack" role="img" aria-label="A server rack with five units: source, pipeline, model, QA gate and serve">
-            <div class="unit u1" data-step="0"><i class="led"></i><b>SRC</b><span>CRM · HR master · policy</span></div>
-            <div class="unit vent"></div>
-            <div class="unit u2" data-step="1"><i class="led"></i><b>ETL</b><span>AWS Glue + Lambda cron</span></div>
-            <div class="unit vent"></div>
-            <div class="unit u3" data-step="2"><i class="led"></i><b>MODEL</b><span>SQL · Python engine</span></div>
-            <div class="unit vent"></div>
-            <div class="unit u4" data-step="3"><i class="led"></i><b>QA</b><span>~26 checks + AI audit</span></div>
-            <div class="unit vent"></div>
-            <div class="unit u5" data-step="4"><i class="led"></i><b>SERVE</b><span>Portal · dashboards · Slack</span></div>
-            <span class="rack-feet" aria-hidden="true"></span>
-          </div>
-          <div class="chapters" id="chapters">
-            <article class="chapter" data-step="0">
-              <p class="step-no">01 · Source</p>
-              <h3>Start where the numbers are born</h3>
-              <p>Every month: CRM payments, the HR employee master, manager and AD reporting lines, referral and refund reports, and the policy Finance publishes. I extract it all with SQL and treat inconsistent ownership data as the main risk.</p>
-              <ul class="chips"><li>SQL</li><li>CRM extracts</li><li>Employee master</li></ul>
-            </article>
-            <article class="chapter" data-step="1">
-              <p class="step-no">02 · Pipeline</p>
-              <h3>Move it on a schedule, not by hand</h3>
-              <p>ETL runs in AWS Glue and AWS Lambda on a cron, feeding automated D-1 reports in SQL and Python, posted to Slack and Zoho Cliq by vertical and region, and the Metabase and QuickSight dashboards behind them.</p>
-              <ul class="chips"><li>AWS Glue</li><li>AWS Lambda</li><li>Metabase</li><li>QuickSight</li></ul>
-            </article>
-            <article class="chapter" data-step="2">
-              <p class="step-no">03 · Model</p>
-              <h3>Policy as data, live formulas all the way down</h3>
-              <p>Raw payments feed SM, then TL and ATL, then AD, then the payout sheet, as one chain of live formulas with the policy in named ranges. A Python engine mirrors it for the portal. Fix one mapping and everything below recalculates.</p>
-              <ul class="chips"><li>Google Sheets</li><li>Python</li><li>Named ranges</li></ul>
-            </article>
-            <article class="chapter" data-step="3">
-              <p class="step-no">04 · Verify</p>
-              <h3>Nothing ships unverified</h3>
-              <p>Regression against last month, invariant checks, two independent totals that must tie out exactly, hand spot-checks, then about 26 automated QA checks and a multi-agent audit. A publish gate refuses to go live without a pass.</p>
-              <ul class="chips"><li>Reconciliation</li><li>QA suite</li><li>AI audit</li></ul>
-            </article>
-            <article class="chapter" data-step="4">
-              <p class="step-no">05 · Serve</p>
-              <h3>Put the answer in the right hands</h3>
-              <p>Each employee signs in to a portal I built, on Supabase with row-level security and Cloudflare Workers, and sees their own incentive and the reason behind it. Leads see their team. Reports land where teams already work.</p>
-              <ul class="chips"><li>Supabase</li><li>Row-level security</li><li>Cloudflare Workers</li></ul>
-            </article>
-          </div>
-        </div>
-        <ol class="stack-dots" id="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    <!-- ARCHITECTURE: interactive map of how the company's data flows -->
+    <section id="architecture" class="arch" aria-labelledby="arch-h">
+      <h2 id="arch-h">How the data moves</h2>
+      <p class="sub">The architecture I work in at BrightCHAMPS: one database, one CRM, three dashboard tools and a separate incentive portal. Pick a flow, press play, or click any box.</p>
+
+      <div class="arch-tabs" role="group" aria-label="Choose a data flow">
+        <button type="button" class="tab on" data-flow="all" aria-pressed="true">Everything</button>
+        <button type="button" class="tab" data-flow="book" aria-pressed="false">Bookings &amp; payments</button>
+        <button type="button" class="tab" data-flow="crm" aria-pressed="false">Leads &amp; calls</button>
+        <button type="button" class="tab" data-flow="dash" aria-pressed="false">Dashboards &amp; reports</button>
+        <button type="button" class="tab" data-flow="inc" aria-pressed="false">Incentives</button>
+        <button type="button" class="tab play" id="tour" aria-pressed="false">&#9654; Play walkthrough</button>
+      </div>
+      <p class="arch-caption" id="caption">Pick a flow above, or click any box to see what it holds.</p>
+
+      <div class="arch-board" id="board" data-flow="all">
+        <svg class="arch-lines" id="lines" aria-hidden="true"></svg>
+        <p class="colh c1">Sources</p><p class="colh c2">Core data</p><p class="colh c3">Operations</p><p class="colh c4">Dashboards &amp; reports</p>
+
+        <button type="button" class="node t-src n-landing" data-id="landing" data-flows="book"><b>Landing pages</b><span>Bookings</span></button>
+        <button type="button" class="node t-src n-gateway" data-id="gateway" data-flows="book"><b>Payment gateways</b><span>Transactions</span></button>
+        <button type="button" class="node t-core n-db" data-id="db" data-flows="book crm dash inc"><b>Internal database</b><span>PostgreSQL</span></button>
+        <button type="button" class="node t-core n-replica" data-id="replica" data-flows="dash"><b>Read replica</b><span>PostgreSQL copy</span></button>
+        <button type="button" class="node t-ops n-crm" data-id="crm" data-flows="crm dash"><b>Zoho CRM</b><span>Calls · tasks · leads</span></button>
+        <button type="button" class="node t-out n-zoho" data-id="zoho" data-flows="crm dash"><b>Zoho dashboards</b><span>Sales activity</span></button>
+        <button type="button" class="node t-out n-quicksight" data-id="quicksight" data-flows="dash"><b>Amazon QuickSight</b><span>P&amp;L · day-to-day BAU</span></button>
+        <button type="button" class="node t-out n-metabase" data-id="metabase" data-flows="dash"><b>Metabase</b><span>Live trackers</span></button>
+        <button type="button" class="node t-out n-reports" data-id="reports" data-flows="dash"><b>Scheduled reports</b><span>Glue · Lambda → Slack, Cliq</span></button>
+        <button type="button" class="node t-inc n-sheets" data-id="sheets" data-flows="inc"><b>Incentive workbook</b><span>Google Sheets · policy</span></button>
+        <button type="button" class="node t-inc n-portal" data-id="portal" data-flows="inc"><b>Incentive Portal</b><span>Supabase · Cloudflare</span></button>
+        <p class="band">Incentives run outside the main database</p>
+      </div>
+
+      <div class="arch-details" id="details" aria-live="polite">
+        <article class="detail on" data-for="db">
+          <h3>Internal database <small>PostgreSQL</small></h3>
+          <p>The system of record. Teachers, leads, bookings and transactions all live here, and most business calculations are computed here. It exchanges data with the CRM in both directions.</p>
+          <p class="role"><b>My part</b> The SQL behind my reports, dashboards and the incentive workbook starts here.</p>
+        </article>
+        <article class="detail" data-for="landing">
+          <h3>Landing pages <small>Bookings</small></h3>
+          <p>Where bookings are made. Booking data flows from here into the internal database.</p>
+        </article>
+        <article class="detail" data-for="gateway">
+          <h3>Payment gateways <small>Transactions</small></h3>
+          <p>Every payment is captured by the gateways, and its transaction record flows into the internal database.</p>
+        </article>
+        <article class="detail" data-for="replica">
+          <h3>Read replica <small>PostgreSQL copy</small></h3>
+          <p>A copy of the database kept in sync for reading. Metabase connects to it, so live trackers do not add load to the main database.</p>
+        </article>
+        <article class="detail" data-for="crm">
+          <h3>Zoho CRM <small>Calls · tasks · leads</small></h3>
+          <p>Where the sales team works: the calls they have made, the tasks they are about to do, and lead information. Data flows from the database into the CRM and back, so the two stay linked.</p>
+          <p class="role"><b>My part</b> I analyse its lead and call signals to support hot, warm and cold lead classification.</p>
+        </article>
+        <article class="detail" data-for="zoho">
+          <h3>Zoho dashboards <small>Sales activity</small></h3>
+          <p>Dashboards on the Zoho platform, built on CRM data, for calls, tasks and lead activity.</p>
+        </article>
+        <article class="detail" data-for="quicksight">
+          <h3>Amazon QuickSight <small>P&amp;L · day-to-day BAU</small></h3>
+          <p>Internal dashboards on the database for P&amp;L and the day-to-day business-as-usual (BAU) view of the company.</p>
+          <p class="role"><b>My part</b> I maintain these dashboards.</p>
+        </article>
+        <article class="detail" data-for="metabase">
+          <h3>Metabase <small>Live trackers</small></h3>
+          <p>Live trackers for teacher payouts and other operational data, reading from the read replica.</p>
+          <p class="role"><b>My part</b> I maintain these dashboards.</p>
+        </article>
+        <article class="detail" data-for="reports">
+          <h3>Scheduled reports <small>AWS Glue · Lambda</small></h3>
+          <p>Scheduled jobs that turn database data into automated daily (D-1) reports, posted to Slack and Zoho Cliq by vertical and region.</p>
+          <p class="role"><b>My part</b> I build and maintain these pipelines.</p>
+        </article>
+        <article class="detail" data-for="sheets">
+          <h3>Incentive workbook <small>Google Sheets</small></h3>
+          <p>Incentives are calculated separately, on sheets, based on the published policy: a chain of live formulas from raw payments to each person's payout.</p>
+          <p class="role"><b>My part</b> I own this calculation and verify it by hand every month.</p>
+        </article>
+        <article class="detail" data-for="portal">
+          <h3>Incentive Portal <small>Supabase · Cloudflare Workers</small></h3>
+          <p>A separate web app, outside the main database, where every salesperson sees their incentive and the reason behind it. Built with AI agents, and every number is verified before it is published.</p>
+          <p class="role"><b>My part</b> Designed and built solo, with AI agents.</p>
+        </article>
       </div>
     </section>
 
@@ -491,5 +522,6 @@
   </footer>
   <script src="js/app.js" defer></script>
   <script src="js/scenes.js" defer></script>
+  <script src="js/arch.js" defer></script>
 </body>
 </html>

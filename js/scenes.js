@@ -38,13 +38,7 @@
     const layout = () => {
       const m = docMax(), toZ = (y) => clamp(y / m) * D + AHEAD, top = (el) => el.getBoundingClientRect().top + scrollY;
       const list = [];
-      const stack = $('#stack');
-      if (stack) {
-        const span = Math.max(0, stack.offsetHeight - innerHeight), names = ['01 · SOURCE', '02 · PIPELINE', '03 · MODEL', '04 · QA GATE', '05 · SERVE'];
-        const pinned = stack.classList.contains('pinned');
-        names.forEach((n, i) => list.push({ label: n, z: toZ(top(stack) + (pinned ? ((i + 0.5) / names.length) * span : i * 300)) }));
-      }
-      [['#work', 'SELECTED WORK'], ['#ai', 'WORKING WITH AI'], ['#experience', 'EXPERIENCE'], ['#skills', 'SKILLS'], ['#education', 'EDUCATION'], ['#contact', 'CONTACT']]
+      [['#architecture', 'ARCHITECTURE'], ['#work', 'SELECTED WORK'], ['#ai', 'WORKING WITH AI'], ['#experience', 'EXPERIENCE'], ['#skills', 'SKILLS'], ['#education', 'EDUCATION'], ['#contact', 'CONTACT']]
         .forEach(([sel, label]) => { const el = $(sel); if (el) list.push({ label, z: toZ(top(el) - 80) }); });
       signs = list.sort((p, q) => p.z - q.z);
     };
@@ -207,34 +201,6 @@
       spans.forEach((s, i) => s.style.setProperty('opacity', String(0.16 + 0.84 * clamp(p * (n + 6) - i, 0, 1))));
     };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-  }
-
-  // ---- stack: the pinned rack. Scroll position picks the active stage ----
-  const stack = $('#stack');
-  if (stack && !reduce) {
-    const units = $$('.unit[data-step]', stack), chapters = $$('.chapter', stack), dots = $$('#dots li', stack);
-    const N = chapters.length;
-    stack.classList.add('pinned');
-    let cur = -1;
-    const setStep = (i) => {
-      if (i === cur) return; cur = i;
-      units.forEach((u) => u.classList.toggle('on', +u.dataset.step === i));
-      chapters.forEach((c) => c.classList.toggle('on', +c.dataset.step === i));
-      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
-      stack.style.setProperty('--step', String(i));
-    };
-    const upd = () => {
-      const r = stack.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      const p = clamp(-r.top / Math.max(1, total));
-      setStep(Math.min(N - 1, Math.floor(p * N * 0.999)));
-    };
-    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-    units.forEach((u) => u.addEventListener('click', () => {
-      const i = +u.dataset.step, r = stack.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      scrollTo({ top: scrollY + r.top + ((i + 0.5) / N) * total, behavior: 'smooth' });
-    }));
   }
 
   // ---- numbers: count up when they scroll into view ----
