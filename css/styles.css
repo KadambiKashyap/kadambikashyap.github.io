@@ -349,3 +349,33 @@ footer { padding-top: 56px; padding-bottom: 40px; color: var(--muted); font-size
 #aisle { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
 .veil { position: fixed; inset: 0; z-index: -1; background: var(--bg); opacity: .85; pointer-events: none; }
 .hero, :root[data-theme="dark"] .hero { background: none; }
+
+/* ===== Readability and polish pass ===== */
+body { font-size: 17px; line-height: 1.7; }
+section { padding-top: 104px; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); letter-spacing: -.02em; margin: 0 0 28px; }
+h2::after { background: linear-gradient(90deg, var(--accent), transparent); height: 2px; opacity: .55; }
+main p, main li { overflow-wrap: anywhere; }
+
+/* Profile: one calm card */
+.profile { max-width: none; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(22px, 4vw, 36px); box-shadow: 0 14px 40px rgba(60,70,90,.08); }
+.profile p { font-size: 1.12rem; line-height: 1.75; color: var(--muted); margin: 0 0 1em; max-width: 62ch; }
+.profile p:first-child { color: var(--text); font-size: 1.22rem; }
+.profile p:last-child { margin-bottom: 0; }
+
+/* Experience: three scannable cards */
+.timeline { border-left: 0; padding-left: 0; margin-left: 0; gap: 16px; }
+.job { display: grid; grid-template-columns: 250px 1fr; grid-template-rows: auto auto 1fr; gap: 4px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px 28px; box-shadow: 0 10px 30px rgba(60,70,90,.07); position: relative; }
+.job::before { display: none; }
+.job h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+.job .meta { grid-column: 1; grid-row: 2; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+.job .meta b { color: var(--accent); font-weight: 700; }
+.job .points { grid-column: 2; grid-row: 1 / span 3; margin: 0; padding-left: 1.1em; }
+.job .points li { margin: 0 0 .55em; font-size: 1.04rem; line-height: 1.6; }
+.job .points li:last-child { margin-bottom: 0; }
+.job:first-child { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.job:first-child h3::after { content: "Current"; display: inline-block; vertical-align: middle; margin-left: 10px; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 3px 9px; border-radius: 99px; }
+@media (max-width: 760px) {
+  .job { grid-template-columns: 1fr; padding: 20px; }
+  .job .points { grid-column: 1; grid-row: 3; margin-top: 12px; }
+}

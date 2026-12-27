@@ -35,7 +35,7 @@
 
     // hang a sign in the aisle just ahead of the spot where each section reaches the top of the screen
     const layout = () => {
-      const m = docMax(), toZ = (y) => clamp(y / m) * D + 5, top = (el) => el.getBoundingClientRect().top + scrollY;
+      const m = docMax(), toZ = (y) => clamp(y / m) * D + 3.2, top = (el) => el.getBoundingClientRect().top + scrollY;
       const list = [];
       const stack = $('#stack');
       if (stack) {
@@ -151,7 +151,7 @@
       // hanging section signs, far to near
       for (let s = signs.length - 1; s >= 0; s--) {
         const sg = signs[s], rel = sg.z - cam;
-        if (rel < 0.7 || rel > reach) continue;
+        if (rel < 0.7 || rel > reach || W < 700) continue;
         const fog = clamp(1 - rel / reach), k = (FOCAL * Math.min(W, H * 1.35)) / rel;
         const [cx, cy] = proj(0, -1.0, rel), w = 1.5 * k, h = 0.3 * k, topY = proj(0, TOP, rel)[1];
         ctx.strokeStyle = `rgba(${P.seam},${0.25 + fog * 0.5})`; ctx.lineWidth = 1;
