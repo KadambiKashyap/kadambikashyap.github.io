@@ -249,8 +249,9 @@
 
       // let the page content breathe: clear aisle at the top, a soft veil behind text, lighter again at the doorway
       if (veil) {
-        let v = reduce ? 0.5 : 0.10 + 0.32 * clamp(scrollY / (innerHeight * 0.75));
-        if (!reduce) v += (0.3 - v) * clamp((p - 0.9) / 0.1);
+        const dk = isDark();
+        let v = reduce ? (dk ? 0.65 : 0.5) : (dk ? 0.24 + 0.44 * clamp(scrollY / (innerHeight * 0.75)) : 0.10 + 0.32 * clamp(scrollY / (innerHeight * 0.75)));
+        if (!reduce) v += ((dk ? 0.45 : 0.3) - v) * clamp((p - 0.9) / 0.1);
         veil.style.opacity = v.toFixed(3);
       }
     };
