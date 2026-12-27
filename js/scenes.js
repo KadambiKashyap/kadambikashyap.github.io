@@ -32,8 +32,15 @@
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath();
       ctx.fillStyle = fill; ctx.fill();
     };
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+    const PAL = {
+      light: { glow: ['255,238,210,.85', '255,244,226,.40', '214,226,238,.25', '244,241,234,0'], near: [168, 183, 207], far: [236, 240, 246], line: '70,110,140', seam: '70,90,120', leds: ['96,160,142', '206,146,84', '112,120,196'], pack: ['112,120,196', '86,150,138'], blur: 3 },
+      dark: { glow: ['232,185,133,.38', '232,185,133,.14', '143,201,194,.07', '18,22,31,0'], near: [44, 56, 80], far: [24, 30, 44], line: '143,201,194', seam: '150,165,200', leds: ['143,201,194', '232,185,133', '169,176,238'], pack: ['169,176,238', '143,201,194'], blur: 5 }
+    };
     const frame = (now) => {
       if (!running) return;
+      const P = isDark() ? PAL.dark : PAL.light;
+      const mix = (f) => P.near.map((n, i) => Math.round(P.far[i] + (n - P.far[i]) * f));
       const t = (now - t0) / 1000;
       mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
       const scrollBoost = clamp(scrollY / Math.max(1, innerHeight)) * 2.0;
@@ -44,8 +51,8 @@
       // far horizon glow (amber over teal-black), like a lit end of the room
       const [hx, hy] = proj(0, 0, 24);
       const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, Math.min(W, H) * 0.75);
-      g.addColorStop(0, 'rgba(245,176,65,.55)'); g.addColorStop(0.18, 'rgba(245,176,65,.20)');
-      g.addColorStop(0.5, 'rgba(20,184,166,.10)'); g.addColorStop(1, 'rgba(7,11,20,0)');
+      g.addColorStop(0, `rgba(${P.glow[0]})`); g.addColorStop(0.18, `rgba(${P.glow[1]})`);
+      g.addColorStop(0.5, `rgba(${P.glow[2]})`); g.addColorStop(1, `rgba(${P.glow[3]})`);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
       // floor lines + ceiling
@@ -54,12 +61,12 @@
         if (z <= 0.4) continue;
         const fog = clamp(1 - z / (RACKS * SEG));
         const l = proj(-HALF_W, BOT, z), r = proj(HALF_W, BOT, z);
-        ctx.strokeStyle = `rgba(94,234,212,${0.05 + fog * 0.22})`; ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(${P.line},${0.06 + fog * 0.2})`; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(r[0], r[1]); ctx.stroke();
       }
       for (const x of [-1.1, 0, 1.1]) {
         const a = proj(x, BOT, 0.5), b = proj(x, BOT, RACKS * SEG);
-        ctx.strokeStyle = 'rgba(94,234,212,.10)'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        ctx.strokeStyle = `rgba(${P.line},.12)`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
 
       // racks, far to near, both walls
@@ -72,15 +79,15 @@
         for (const side of [-1, 1]) {
           const x = side * HALF_W;
           const p1 = proj(x, TOP, zi), p2 = proj(x, BOT, zi), p3 = proj(x, BOT, zF), p4 = proj(x, TOP, zF);
-          quad(p1, p2, p3, p4, `rgba(${14 + fog * 16},${22 + fog * 22},${38 + fog * 30},${0.55 + fog * 0.45})`);
+          { const c = mix(fog); quad(p1, p2, p3, p4, `rgba(${c[0]},${c[1]},${c[2]},${0.7 + fog * 0.3})`); }
           // rack door seam + shelf lines
-          ctx.strokeStyle = `rgba(120,140,200,${0.08 + fog * 0.16})`; ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(${P.seam},${0.10 + fog * 0.20})`; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
           const rows = 14;
           for (let r = 1; r < rows; r++) {
             const y = TOP + ((BOT - TOP) * r) / rows;
             const a = proj(x, y, zi), b = proj(x, y, zF);
-            ctx.strokeStyle = `rgba(120,140,200,${0.04 + fog * 0.08})`;
+            ctx.strokeStyle = `rgba(${P.seam},${0.05 + fog * 0.10})`;
             ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
           }
           // blinking LEDs
@@ -91,10 +98,10 @@
             const zc = zi + (zF - zi) * (0.2 + rand(seed + 1) * 0.6);
             const p = proj(x - side * 0.01, y, zc);
             const blink = reduce ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (1.5 + rand(seed + 2) * 4) + seed));
-            const col = rand(seed + 3) < 0.72 ? '94,234,212' : rand(seed + 4) < 0.5 ? '245,176,65' : '129,140,248';
+            const col = rand(seed + 3) < 0.72 ? P.leds[0] : rand(seed + 4) < 0.5 ? P.leds[1] : P.leds[2];
             const sz = Math.max(1.2, (FOCAL * Math.min(W, H * 1.35) * 0.028) / zc);
-            ctx.fillStyle = `rgba(${col},${(0.25 + fog * 0.75) * blink})`;
-            ctx.shadowColor = `rgba(${col},.9)`; ctx.shadowBlur = fog > 0.4 ? 8 : 0;
+            ctx.fillStyle = `rgba(${col},${(0.30 + fog * 0.70) * blink})`;
+            ctx.shadowColor = `rgba(${col},.55)`; ctx.shadowBlur = fog > 0.4 ? P.blur : 0;
             ctx.fillRect(p[0] - sz / 2, p[1] - sz / 2, sz, sz * 0.6);
             ctx.shadowBlur = 0;
           }
@@ -108,8 +115,8 @@
           const z = 1 + ((t * (1.4 + (k % 5) * 0.5) + k * 3.7) % (RACKS * SEG - 1));
           const p = proj(lane, BOT - 0.01, z);
           const sz = Math.max(1.5, (FOCAL * Math.min(W, H * 1.35) * 0.02) / z);
-          ctx.fillStyle = k % 2 ? 'rgba(129,140,248,.95)' : 'rgba(94,234,212,.95)';
-          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10;
+          ctx.fillStyle = `rgba(${P.pack[k % 2]},.85)`;
+          ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = P.blur;
           ctx.fillRect(p[0] - sz, p[1] - sz / 3, sz * 2.2, sz * 0.7);
           ctx.shadowBlur = 0;
         }
