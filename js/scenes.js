@@ -154,7 +154,7 @@
         ctx.fillStyle = `rgba(${P.plate},${0.6 + fog * 0.4})`; ctx.fillRect(cx - w / 2, cy, w, h);
         ctx.strokeStyle = `rgba(${P.ink},${0.35 + fog * 0.5})`; ctx.strokeRect(cx - w / 2, cy, w, h);
         ctx.fillStyle = `rgba(${P.ink},${0.55 + fog * 0.45})`;
-        ctx.font = `600 ${Math.max(7, h * 0.4)}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
+        ctx.font = `600 ${Math.max(7, h * 0.4)}px "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(sg.label, cx, cy + h / 2 + 1);
       }
