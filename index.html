@@ -24,6 +24,8 @@
   </script>
 </head>
 <body>
+  <canvas id="aisle" aria-hidden="true"></canvas>
+  <div class="veil" id="veil" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="top">
@@ -46,7 +48,6 @@
   <main id="main">
     <!-- HERO: flight down a server-rack aisle -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <canvas id="aisle" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="fcard fc1" aria-hidden="true"><code><b>SELECT</b> owner, SUM(amount)<br><b>FROM</b> payments <b>GROUP BY</b> 1;</code></div>
       <div class="fcard fc2" aria-hidden="true"><span class="dot ok"></span> QA gate <b>passed</b><small>every check, before publish</small></div>
